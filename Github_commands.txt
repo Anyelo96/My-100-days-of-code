@@ -1,0 +1,104 @@
+Clonar repositorio de git
+git clone <link del repositorio>
+
+ver estado de la carpeta
+git status 
+
+Se envia <archisvos nuevos> a la empacadora
+git add <archivos nuevos>
+Eliminar un add
+git reset <archivo nuevo or .(para devolver todo> 
+
+Se empaca los <archivos nuevos> para enviarlos
+git commit <[opcional]nombre del achivo> -m "<mensaje del commit>" 
+
+Devolver un commit atrás del HEAD actual, para eso es el 1(soft revert default)
+Git reset HEAD~1
+
+Elimina los reset nuevos
+hard reset
+git reset --hard HEAD~1
+Volver al heat prinicpal
+git reset --hard origin/main
+
+Pone en stage os cambiso de los commits nuevos
+soft reset(Default)
+Git reset HEAD~1
+
+Eliminar stages no deciados
+git checkout . and git push -f origin main
+
+Envia los <archivos nuevos> a la rama master o main
+git push origin master 
+
+Para ver el cambio d eun archivo al cual ya se le realzio el push
+git diff <nombre de archivo con el cambio>
+
+Asi se colocan las credenciales
+git config --global user.email <your-email@example.com
+git config --global user.name <Your GitHub Username>
+
+
+Abrir el archivo .gitconfig 
+git config --global --edit
+
+Historial de commits
+git log
+
+Configura el archivo .gitconfig para que log se vea mejor graficamente, asi se ve mejor el log
+git log --topo-order --all --graph --date=local --pretty=format:'%C(green)%h%C(reset) %><(55,trunc)%s%C(red)%d%C(reset) %C(blue)[%an]%C(reset) %C(yellow)%ad%C(reset)%n'
+
+Ver en que rama esta
+git branch
+
+Crear ramas nuevas
+git branch <Nombre de nueva rama>
+
+Moverce entre ramas (-b crea)
+git checkout -b <Nombre de la rama a la que se quiere entrar>
+
+Ignorar archivos se crea una carpeta llamada .gitignore, dentro de esta carpeta se coloca(.<archivo a ignorar>) los archivos que se quieren ignorar para el add, commit y push
+
+Combinar ramas
+git merge
+
+Fast Forward
+De esta forma el merge queda como la ultima verion del programa, la versión definitiva
+
+No Fast Forward merge
+De esta forma el merge queda como un commit de la versión actual, el cual puede tener otros cambios que se hayan realizado en la rama main
+
+Desde la rama a cual se quiere colocar el merge, se hace merge a los commits, --no-ff --> no fast forward, --ff -> fast forward(Default)
+git merge --no-ff <rama nueva>
+
+Con un conflicto en medio del merge, primero se soluciona el conflicto y luego se usa
+git merge --continue
+
+Revertir commits, lo que hace es colocar lo que se quito y quitar lo que se coloco del <código del commit> que se selecciono
+git revert <código del commit>
+
+Si hay conflicto, se arregla y se quiere continuar con el revert
+git revert --continue
+
+cuando hay un conflicto con el revert, esto detinene el revert
+git revert --abort
+
+Guardar cambios para después, tiene que estar en satge o usar --all or -u, el stash es ultimo adentro primero afuera
+git stash
+
+Recuperar los cambios pero no modifica la lista de stash
+git stash apply
+git stash push <nombre del archivo)
+
+lista de modificaciones de statsh
+git stash lis
+
+Eliminar el primer stash en la lista
+git stash drop
+
+Regresar todo y elimina la lsita de stash
+Git stash pop
+
+
+hacer un cambio especifico de commit a otra rama(Es como hacer un commit desde otra rama a la rama actual)
+git cherry-pick <código del commit
